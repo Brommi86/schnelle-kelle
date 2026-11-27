@@ -201,12 +201,27 @@ footer{background:var(--ink);color:#B9B3A9;border-top:1px solid #3A4046}footer a
 .chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 .chips button:focus-visible,.wab input:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
 .wab input{font:500 17px Barlow,system-ui,sans-serif;width:100%;max-width:320px;padding:11px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg2);color:var(--ink);min-height:46px}
-.wab-out{background:#ECE5DD;border-radius:12px;padding:22px;display:flex;flex-direction:column;align-self:start;position:sticky;top:96px}
-.wab-lbl{font-size:14px;font-weight:700;color:#4A5157;margin:0 0 12px}
-.bubble{position:relative;background:#D9FDD3;color:#111B21;border-radius:10px 0 10px 10px;padding:12px 14px 14px;font-size:16px;line-height:1.5;white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.12);margin:0 0 18px 18px;min-height:120px}
-.bubble::after{content:"";position:absolute;top:0;right:-9px;border:9px solid transparent;border-top-color:#D9FDD3;border-left-color:#D9FDD3;border-width:0 0 12px 10px;border-style:solid;border-color:transparent transparent transparent #D9FDD3}
+.wab-out{background:#ECE5DD;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;align-self:start;position:sticky;top:96px;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.chat-head{display:flex;align-items:center;gap:12px;background:#1F6E43;color:#fff;padding:12px 16px}
+.chat-head img{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none}
+.chat-head b{display:block;font-size:16px;line-height:1.2}.chat-head span{display:block;font-size:13px;opacity:.85}
+.chat-body{padding:20px 16px 8px;background:#ECE5DD}
+.chat-foot{padding:8px 16px 18px}
+.bubble{position:relative;background:#D9FDD3;color:#111B21;border-radius:10px 2px 10px 10px;padding:12px 14px 14px;font-size:16px;line-height:1.5;white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.12);margin:0 0 12px 28px;min-height:120px}
+.bubble::after{content:"";position:absolute;top:0;right:-8px;width:0;height:0;border-style:solid;border-width:0 0 10px 8px;border-color:transparent transparent transparent #D9FDD3}
+.bubble.pop{animation:pop .35s ease}
+@keyframes pop{0%{background:#C3F3B9}100%{background:#D9FDD3}}
+@media (prefers-reduced-motion:reduce){.bubble.pop{animation:none}}
 .wab-go{justify-content:center;width:100%}
-.wab-note{font-size:14px;color:#4A5157;margin:12px 0 0;text-align:center}
+.wab-note{font-size:14px;color:#4A5157;margin:12px 0 0;line-height:1.45}
+.wab-detail[hidden]{display:none}
+.wab-detail .chips button:not([aria-pressed=true]){background:#fff}
+.wab-sticky{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);box-shadow:0 -4px 16px rgba(0,0,0,.1);transform:translateY(110%);transition:transform .25s ease}
+.wab-sticky.show{transform:none}.wab-sticky .btn{width:100%;justify-content:center}
+@media (min-width:901px){.wab-sticky{display:none}}
+.card .ask{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;font-weight:700;color:var(--brick);text-decoration:none}
+.card .ask::after{content:'';width:8px;height:8px;margin-left:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg)}
+.card .ask:hover{text-decoration:underline;text-underline-offset:4px}
 @media (max-width:900px){.wab{grid-template-columns:1fr;padding:24px 20px;gap:24px}.wab-out{position:static}}
 @media (max-width:640px){.chips button{font-size:14px;padding:9px 13px}.wab{margin-top:40px}}
 .callbar.hold{transform:translateY(150%)!important}
@@ -237,14 +252,14 @@ footer .wrap > span:last-child{display:flex;gap:28px}
 <section class="sec svc" id="leistungen"><div class="wrap">
 <div class="sec-head"><h2>Was ich für Sie baue</h2><p>Ihr Vorhaben fehlt in der Liste? Fragen Sie trotzdem. Für Maler-, Zimmerer- und andere Arbeiten bringe ich Handwerker mit, denen ich vertraue.</p></div>
 <ul class="cards">
-<li class="card"><div class="ci"><img src="img/pflaster.webp" alt="" loading="lazy" width="720" height="480"></div><div class="cb"><h3>Pflaster &amp; Hof</h3><p>Einfahrt, Hof und Wege neu pflastern oder ausbessern. Mit tragfähigem Unterbau, damit nichts absackt.</p></div></li>
-<li class="card"><div class="ci"><img src="img/mauer-nachher.webp" alt="" loading="lazy" width="720" height="480"></div><div class="cb"><h3>Mauern &amp; Stützwände</h3><p>Garten-, Hof- und Stützmauern sowie Beeteinfassungen, standsicher gebaut.</p></div></li>
-<li class="card"><div class="ci"><img src="img/treppe-aussen.webp" alt="" loading="lazy" width="720" height="480"></div><div class="cb"><h3>Treppen &amp; Außenanlagen</h3><p>Außentreppen, Podeste und Zugänge, sicher begehbar und passend zum Haus.</p></div></li>
-<li class="card"><div class="ci"><img src="img/umbau.webp" alt="" loading="lazy" width="720" height="480"></div><div class="cb"><h3>Umbau &amp; Anbau</h3><p>Wanddurchbrüche, Umbauten und Anbauten. So passt Ihr Haus wieder zu Ihrem Leben.</p></div></li>
-<li class="card"><div class="ci"><img src="img/rohbau.webp" alt="" loading="lazy" width="720" height="480"></div><div class="cb"><h3>Rohbau, Garage &amp; Carport</h3><p>Rohbau, Garagen und Carports, dazu Fertigteile und Abbruch.</p></div></li>
-<li class="card"><div class="ci"><img src="img/fundament.webp" alt="" loading="lazy" width="720" height="480"></div><div class="cb"><h3>Kellerabdichtung</h3><p>Feuchter Keller? Ich finde die Ursache und dichte von außen ab.</p></div></li>
-<li class="card"><div class="ci"><img src="img/verputzen.webp" alt="" loading="lazy" width="720" height="480"></div><div class="cb"><h3>Fassade &amp; Beton</h3><p>Putz, Dämmung und Betonsanierung. Für eine Fassade, die dicht ist und gepflegt aussieht.</p></div></li>
-<li class="card"><div class="ci"><img src="img/treppe-gelaender.webp" alt="" loading="lazy" width="720" height="480"></div><div class="cb"><h3>Barrierearm umbauen</h3><p>Ebene Zugänge, Rampen und Handläufe, damit Sie lange selbstständig zu Hause leben.</p></div></li>
+<li class="card"><div class="ci"><img src="img/pflaster.webp" alt="" loading="lazy" width="720" height="480"></div><div class="cb"><h3>Pflaster &amp; Hof</h3><p>Einfahrt, Hof und Wege neu pflastern oder ausbessern. Mit tragfähigem Unterbau, damit nichts absackt.</p><a class="ask" href="#nachricht" data-what="Pflaster &amp; Hof">Dazu anfragen</a></div></li>
+<li class="card"><div class="ci"><img src="img/mauer-nachher.webp" alt="" loading="lazy" width="720" height="480"></div><div class="cb"><h3>Mauern &amp; Stützwände</h3><p>Garten-, Hof- und Stützmauern sowie Beeteinfassungen, standsicher gebaut.</p><a class="ask" href="#nachricht" data-what="Mauern &amp; Stützwände">Dazu anfragen</a></div></li>
+<li class="card"><div class="ci"><img src="img/treppe-aussen.webp" alt="" loading="lazy" width="720" height="480"></div><div class="cb"><h3>Treppen &amp; Außenanlagen</h3><p>Außentreppen, Podeste und Zugänge, sicher begehbar und passend zum Haus.</p><a class="ask" href="#nachricht" data-what="Treppen &amp; Außenanlagen">Dazu anfragen</a></div></li>
+<li class="card"><div class="ci"><img src="img/umbau.webp" alt="" loading="lazy" width="720" height="480"></div><div class="cb"><h3>Umbau &amp; Anbau</h3><p>Wanddurchbrüche, Umbauten und Anbauten. So passt Ihr Haus wieder zu Ihrem Leben.</p><a class="ask" href="#nachricht" data-what="Umbau &amp; Anbau">Dazu anfragen</a></div></li>
+<li class="card"><div class="ci"><img src="img/rohbau.webp" alt="" loading="lazy" width="720" height="480"></div><div class="cb"><h3>Rohbau, Garage &amp; Carport</h3><p>Rohbau, Garagen und Carports, dazu Fertigteile und Abbruch.</p><a class="ask" href="#nachricht" data-what="Rohbau, Garage &amp; Carport">Dazu anfragen</a></div></li>
+<li class="card"><div class="ci"><img src="img/fundament.webp" alt="" loading="lazy" width="720" height="480"></div><div class="cb"><h3>Kellerabdichtung</h3><p>Feuchter Keller? Ich finde die Ursache und dichte von außen ab.</p><a class="ask" href="#nachricht" data-what="Kellerabdichtung">Dazu anfragen</a></div></li>
+<li class="card"><div class="ci"><img src="img/verputzen.webp" alt="" loading="lazy" width="720" height="480"></div><div class="cb"><h3>Fassade &amp; Beton</h3><p>Putz, Dämmung und Betonsanierung. Für eine Fassade, die dicht ist und gepflegt aussieht.</p><a class="ask" href="#nachricht" data-what="Fassade &amp; Beton">Dazu anfragen</a></div></li>
+<li class="card"><div class="ci"><img src="img/treppe-gelaender.webp" alt="" loading="lazy" width="720" height="480"></div><div class="cb"><h3>Barrierearm umbauen</h3><p>Ebene Zugänge, Rampen und Handläufe, damit Sie lange selbstständig zu Hause leben.</p><a class="ask" href="#nachricht" data-what="Barrierearm umbauen">Dazu anfragen</a></div></li>
 </ul>
 <div class="svc-cta"><a class="btn btn-call" href="#nachricht">Vorhaben besprechen</a></div>
 </div></section>
@@ -257,7 +272,7 @@ footer .wrap > span:last-child{display:flex;gap:28px}
 <p class="lbl" id="k">Rufen Sie mich an oder schreiben Sie mir per WhatsApp.</p>
 <a class="big" href="tel:+491605517268">0160 / 55 17 268</a><p class="hint">Bin ich gerade auf der Baustelle, rufe ich Sie zurück. Per WhatsApp gern mit ein, zwei Fotos, dann kann ich Ihr Vorhaben schneller einschätzen.</p>
 <div class="acts"><a class="btn btn-call" href="tel:+491605517268"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-3 2a12 12 0 006 6l2-3 5 2v4a2 2 0 01-2 2A18 18 0 013 5a2 2 0 012-2z"/></svg>Anrufen</a><a class="btn btn-wa" href="https://wa.me/491605517268?text=Hallo%20Herr%20M%C3%BCller%2C%20" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.6-4.7A8.5 8.5 0 1112 20.5a8.4 8.4 0 01-4.3-1.2z"/></svg>WhatsApp</a></div>
-<div class="wab" id="nachricht"><div class="wab-in"><h2 class="wab-h">Nachricht vorbereiten</h2><p class="wab-sub">Ein paar Mal tippen, den Rest schreibe ich für Sie vor. Gesendet wird erst, wenn Sie in WhatsApp auf Senden tippen.</p><fieldset><legend>Worum geht es?</legend><div class="chips" role="group" data-key="what"><button type="button" aria-pressed="false">Pflaster &amp; Hof</button><button type="button" aria-pressed="false">Mauern &amp; Stützwände</button><button type="button" aria-pressed="false">Treppen &amp; Außenanlagen</button><button type="button" aria-pressed="false">Umbau &amp; Anbau</button><button type="button" aria-pressed="false">Rohbau, Garage &amp; Carport</button><button type="button" aria-pressed="false">Kellerabdichtung</button><button type="button" aria-pressed="false">Fassade &amp; Beton</button><button type="button" aria-pressed="false">Barrierearm umbauen</button><button type="button" aria-pressed="false">Etwas anderes</button></div></fieldset><fieldset><legend>Wo?</legend><input type="text" id="wabOrt" placeholder="Ort, z. B. Ilsfeld" autocomplete="address-level2" maxlength="40"></fieldset><fieldset><legend>Wann?</legend><div class="chips" role="group" data-key="when"><button type="button" aria-pressed="false">So bald wie möglich</button><button type="button" aria-pressed="false">In den nächsten Monaten</button><button type="button" aria-pressed="false">Erst mal nur Beratung</button></div></fieldset></div><div class="wab-out"><p class="wab-lbl">Ihre Nachricht an Jochen</p><div class="bubble" id="wabMsg" aria-live="polite"></div><a class="btn btn-wa wab-go" id="wabGo" href="https://wa.me/491605517268" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.6-4.7A8.5 8.5 0 1112 20.5a8.4 8.4 0 01-4.3-1.2z"/></svg>In WhatsApp öffnen</a><p class="wab-note">Sie können die Nachricht in WhatsApp noch ändern und Fotos anhängen.</p></div></div><div class="info"><div><strong>Die Schnelle Kelle</strong><br>Inh. Jochen Müller, Maurermeister<br>Reisbergstr. 28, 74199 Obergruppenbach</div>
+<div class="wab" id="nachricht"><div class="wab-in"><h2 class="wab-h">Nachricht vorbereiten</h2><p class="wab-sub">Ein paar Mal tippen, den Rest schreibe ich für Sie vor. Gesendet wird erst, wenn Sie in WhatsApp auf Senden tippen.</p><fieldset><legend>Worum geht es?</legend><div class="chips" role="group" data-key="what"><button type="button" aria-pressed="false">Pflaster &amp; Hof</button><button type="button" aria-pressed="false">Mauern &amp; Stützwände</button><button type="button" aria-pressed="false">Treppen &amp; Außenanlagen</button><button type="button" aria-pressed="false">Umbau &amp; Anbau</button><button type="button" aria-pressed="false">Rohbau, Garage &amp; Carport</button><button type="button" aria-pressed="false">Kellerabdichtung</button><button type="button" aria-pressed="false">Fassade &amp; Beton</button><button type="button" aria-pressed="false">Barrierearm umbauen</button><button type="button" aria-pressed="false">Etwas anderes</button></div></fieldset><fieldset class="wab-detail" id="wabDetail" hidden><legend id="wabDetailQ"></legend><div class="chips" role="group" data-key="detail"></div></fieldset><fieldset><legend>Wo?</legend><input type="text" id="wabOrt" placeholder="Ort, z. B. Ilsfeld" autocomplete="address-level2" maxlength="40"></fieldset><fieldset><legend>Wann?</legend><div class="chips" role="group" data-key="when"><button type="button" aria-pressed="false">So bald wie möglich</button><button type="button" aria-pressed="false">In den nächsten Monaten</button><button type="button" aria-pressed="false">Erst mal nur Beratung</button></div></fieldset></div><div class="wab-out"><div class="chat-head"><img src="img/jochen-ava.webp" alt="" width="40" height="40"><div><b>Jochen Müller</b><span>Maurermeister, Schnelle Kelle</span></div></div><div class="chat-body"><div class="bubble" id="wabMsg" aria-live="polite"></div></div><div class="chat-foot"><a class="btn btn-wa wab-go" id="wabGo" href="https://wa.me/491605517268" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.6-4.7A8.5 8.5 0 1112 20.5a8.4 8.4 0 01-4.3-1.2z"/></svg>In WhatsApp öffnen</a><p class="wab-note"><b>Tipp:</b> Hängen Sie in WhatsApp zwei Fotos an, eins vom Ganzen und eins aus der Nähe. Die Nachricht können Sie dort auch noch ändern.</p></div></div></div><div class="wab-sticky" id="wabSticky" aria-hidden="true"><a class="btn btn-wa" href="https://wa.me/491605517268" target="_blank" rel="noopener" tabindex="-1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.6-4.7A8.5 8.5 0 1112 20.5a8.4 8.4 0 01-4.3-1.2z"/></svg>Nachricht in WhatsApp öffnen</a></div><div class="info"><div><strong>Die Schnelle Kelle</strong><br>Inh. Jochen Müller, Maurermeister<br>Reisbergstr. 28, 74199 Obergruppenbach</div>
 <div>Schon Kunde und zufrieden?<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Die+Schnelle+Kelle+Reisbergstr.+28+74199+Obergruppenbach" target="_blank" rel="noopener">Bei Google bewerten</a></div>
 <div>Ich arbeite in Obergruppenbach, Untergruppenbach, Heilbronn, Abstatt, Ilsfeld, Beilstein, Flein, Talheim, Weinsberg, Lauffen und im ganzen Landkreis Heilbronn.</div></div>
 </div></section>
@@ -306,17 +321,41 @@ footer .wrap > span:last-child{display:flex;gap:28px}
 })();
 (function(){
   var out=document.getElementById('wabMsg'),go=document.getElementById('wabGo'),ort=document.getElementById('wabOrt');if(!out)return;
-  var st={what:'',when:''};
+  var det=document.getElementById('wabDetail'),detQ=document.getElementById('wabDetailQ'),detC=det.querySelector('.chips');
+  var sticky=document.getElementById('wabSticky'),sLink=sticky.querySelector('a');
+  var st={what:'',detail:'',when:''};
+  var D={
+   'Pflaster & Hof':['Wie groß ungefähr?',[['bis 20 m²','Die Fläche ist bis zu 20 m² groß.'],['20–50 m²','Die Fläche ist etwa 20 bis 50 m² groß.'],['über 50 m²','Die Fläche ist über 50 m² groß.']]],
+   'Mauern & Stützwände':['Wie lang ungefähr?',[['bis 5 m','Die Mauer wird bis zu 5 m lang.'],['5–15 m','Die Mauer wird etwa 5 bis 15 m lang.'],['über 15 m','Die Mauer wird über 15 m lang.']]],
+   'Treppen & Außenanlagen':['Was genau?',[['Neue Treppe','Es geht um eine neue Treppe.'],['Treppe sanieren','Eine bestehende Treppe soll saniert werden.'],['Zugang oder Podest','Es geht um einen Zugang oder ein Podest.']]],
+   'Umbau & Anbau':['Was soll passieren?',[['Wand öffnen','Eine Wand soll geöffnet werden.'],['Anbau','Es geht um einen Anbau.'],['Modernisierung','Es geht um eine Modernisierung.']]],
+   'Rohbau, Garage & Carport':['Was genau?',[['Garage','Es geht um eine Garage.'],['Carport','Es geht um einen Carport.'],['Rohbau','Es geht um einen Rohbau.'],['Abbruch','Es geht um einen Abbruch.']]],
+   'Kellerabdichtung':['Wo ist es feucht?',[['An der Wand','Feucht ist es an der Wand.'],['Am Boden','Feucht ist es am Boden.'],['In einer Ecke','Feucht ist es in einer Ecke.'],['Weiß nicht','Wo genau es feucht ist, weiß ich nicht.']]],
+   'Fassade & Beton':['Was genau?',[['Putz','Es geht um den Putz.'],['Dämmung','Es geht um eine Dämmung.'],['Betonschäden','Es geht um Betonschäden.']]],
+   'Barrierearm umbauen':['Was genau?',[['Ebener Zugang','Ich hätte gern einen ebenen Zugang.'],['Rampe','Ich brauche eine Rampe.'],['Handlauf','Ich brauche einen Handlauf.']]]
+  };
   var WHEN={'So bald wie möglich':'Ich würde gern so bald wie möglich starten.','In den nächsten Monaten':'Geplant ist es für die nächsten Monate.','Erst mal nur Beratung':'Ich hätte gern erst einmal eine Beratung.'};
+  function sentence(){var d=D[st.what];if(!d||!st.detail)return '';for(var i=0;i<d[1].length;i++)if(d[1][i][0]===st.detail)return ' '+d[1][i][1];return '';}
   function txt(){var w=st.what.replace(/ & /g,' und ');var o=ort.value.trim();var l=['Hallo Herr Müller,'];
-    var a=st.what==='Etwas anderes'||!st.what?'ich habe eine Anfrage':'ich interessiere mich für '+w;
-    l.push(a+(o?' in '+o:'')+'.'+(st.when?' '+WHEN[st.when]:''));
-    l.push(st.what==='Etwas anderes'?'Kurz beschrieben: …':'Fotos schicke ich gleich mit.');l.push('Viele Grüße');return l.join('\n');}
-  function upd(){var t=txt();out.textContent=t;go.href='https://wa.me/491605517268?text='+encodeURIComponent(t);}
-  document.querySelectorAll('.wab .chips').forEach(function(g){var k=g.getAttribute('data-key');g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var on=b.getAttribute('aria-pressed')==='true';g.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed','false');});if(!on){b.setAttribute('aria-pressed','true');st[k]=b.textContent;}else st[k]='';upd();});});
+    var other=st.what==='Etwas anderes'||!st.what;
+    l.push((other?'ich habe eine Anfrage':'ich interessiere mich für '+w)+(o?' in '+o:'')+'.'+sentence()+(st.when?' '+WHEN[st.when]:''));
+    if(st.what==='Etwas anderes')l.push('Kurz beschrieben: …');
+    l.push('Fotos schicke ich gleich mit.');l.push('Viele Grüße');return l.join('\n');}
+  function upd(){var t=txt();out.textContent=t;var h='https://wa.me/491605517268?text='+encodeURIComponent(t);go.href=h;sLink.href=h;
+    out.classList.remove('pop');void out.offsetWidth;out.classList.add('pop');}
+  function setDetail(){var d=D[st.what];st.detail='';detC.innerHTML='';
+    if(!d){det.hidden=true;return;}detQ.textContent=d[0];
+    d[1].forEach(function(o){var b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed','false');b.textContent=o[0];detC.appendChild(b);});det.hidden=false;}
+  function bind(g){var k=g.getAttribute('data-key');g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var on=b.getAttribute('aria-pressed')==='true';g.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed','false');});if(!on){b.setAttribute('aria-pressed','true');st[k]=b.textContent;}else st[k]='';if(k==='what')setDetail();upd();});}
+  document.querySelectorAll('.wab .chips').forEach(bind);
   ort.addEventListener('input',upd);upd();
-  // Leistungs-Karte vorwählen, wenn man von dort kommt
-  window.SK_wab=function(label){var g=document.querySelector('.wab .chips[data-key=what]');g.querySelectorAll('button').forEach(function(b){var on=b.textContent===label;b.setAttribute('aria-pressed',String(on));if(on)st.what=label;});upd();};
+  window.SK_wab=function(label){var g=document.querySelector('.wab .chips[data-key=what]');g.querySelectorAll('button').forEach(function(b){var on=b.textContent===label;b.setAttribute('aria-pressed',String(on));});st.what=label;setDetail();upd();};
+  document.querySelectorAll('a.ask[data-what]').forEach(function(a){a.addEventListener('click',function(){SK_wab(a.getAttribute('data-what'));});});
+  // Handy: feste WhatsApp-Leiste, solange der Baukasten im Bild ist und der echte Button nicht
+  if('IntersectionObserver' in window){var inB=false,goVis=false;
+    function s(){var on=inB&&!goVis&&innerWidth<=900;sticky.classList.toggle('show',on);sticky.setAttribute('aria-hidden',String(!on));sLink.tabIndex=on?0:-1;}
+    new IntersectionObserver(function(e){inB=e[0].isIntersecting;s();},{rootMargin:'-20% 0px -10% 0px'}).observe(document.getElementById('nachricht'));
+    new IntersectionObserver(function(e){goVis=e[0].isIntersecting;s();}).observe(go);addEventListener('resize',s);}
 })();
 (function(){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;

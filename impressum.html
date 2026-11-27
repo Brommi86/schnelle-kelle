@@ -201,12 +201,27 @@ footer{background:var(--ink);color:#B9B3A9;border-top:1px solid #3A4046}footer a
 .chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 .chips button:focus-visible,.wab input:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
 .wab input{font:500 17px Barlow,system-ui,sans-serif;width:100%;max-width:320px;padding:11px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg2);color:var(--ink);min-height:46px}
-.wab-out{background:#ECE5DD;border-radius:12px;padding:22px;display:flex;flex-direction:column;align-self:start;position:sticky;top:96px}
-.wab-lbl{font-size:14px;font-weight:700;color:#4A5157;margin:0 0 12px}
-.bubble{position:relative;background:#D9FDD3;color:#111B21;border-radius:10px 0 10px 10px;padding:12px 14px 14px;font-size:16px;line-height:1.5;white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.12);margin:0 0 18px 18px;min-height:120px}
-.bubble::after{content:"";position:absolute;top:0;right:-9px;border:9px solid transparent;border-top-color:#D9FDD3;border-left-color:#D9FDD3;border-width:0 0 12px 10px;border-style:solid;border-color:transparent transparent transparent #D9FDD3}
+.wab-out{background:#ECE5DD;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;align-self:start;position:sticky;top:96px;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.chat-head{display:flex;align-items:center;gap:12px;background:#1F6E43;color:#fff;padding:12px 16px}
+.chat-head img{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none}
+.chat-head b{display:block;font-size:16px;line-height:1.2}.chat-head span{display:block;font-size:13px;opacity:.85}
+.chat-body{padding:20px 16px 8px;background:#ECE5DD}
+.chat-foot{padding:8px 16px 18px}
+.bubble{position:relative;background:#D9FDD3;color:#111B21;border-radius:10px 2px 10px 10px;padding:12px 14px 14px;font-size:16px;line-height:1.5;white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.12);margin:0 0 12px 28px;min-height:120px}
+.bubble::after{content:"";position:absolute;top:0;right:-8px;width:0;height:0;border-style:solid;border-width:0 0 10px 8px;border-color:transparent transparent transparent #D9FDD3}
+.bubble.pop{animation:pop .35s ease}
+@keyframes pop{0%{background:#C3F3B9}100%{background:#D9FDD3}}
+@media (prefers-reduced-motion:reduce){.bubble.pop{animation:none}}
 .wab-go{justify-content:center;width:100%}
-.wab-note{font-size:14px;color:#4A5157;margin:12px 0 0;text-align:center}
+.wab-note{font-size:14px;color:#4A5157;margin:12px 0 0;line-height:1.45}
+.wab-detail[hidden]{display:none}
+.wab-detail .chips button:not([aria-pressed=true]){background:#fff}
+.wab-sticky{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);box-shadow:0 -4px 16px rgba(0,0,0,.1);transform:translateY(110%);transition:transform .25s ease}
+.wab-sticky.show{transform:none}.wab-sticky .btn{width:100%;justify-content:center}
+@media (min-width:901px){.wab-sticky{display:none}}
+.card .ask{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;font-weight:700;color:var(--brick);text-decoration:none}
+.card .ask::after{content:'';width:8px;height:8px;margin-left:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg)}
+.card .ask:hover{text-decoration:underline;text-underline-offset:4px}
 @media (max-width:900px){.wab{grid-template-columns:1fr;padding:24px 20px;gap:24px}.wab-out{position:static}}
 @media (max-width:640px){.chips button{font-size:14px;padding:9px 13px}.wab{margin-top:40px}}
 .callbar.hold{transform:translateY(150%)!important}
@@ -317,17 +332,41 @@ footer .wrap > span:last-child{display:flex;gap:28px}
 })();
 (function(){
   var out=document.getElementById('wabMsg'),go=document.getElementById('wabGo'),ort=document.getElementById('wabOrt');if(!out)return;
-  var st={what:'',when:''};
+  var det=document.getElementById('wabDetail'),detQ=document.getElementById('wabDetailQ'),detC=det.querySelector('.chips');
+  var sticky=document.getElementById('wabSticky'),sLink=sticky.querySelector('a');
+  var st={what:'',detail:'',when:''};
+  var D={
+   'Pflaster & Hof':['Wie groß ungefähr?',[['bis 20 m²','Die Fläche ist bis zu 20 m² groß.'],['20–50 m²','Die Fläche ist etwa 20 bis 50 m² groß.'],['über 50 m²','Die Fläche ist über 50 m² groß.']]],
+   'Mauern & Stützwände':['Wie lang ungefähr?',[['bis 5 m','Die Mauer wird bis zu 5 m lang.'],['5–15 m','Die Mauer wird etwa 5 bis 15 m lang.'],['über 15 m','Die Mauer wird über 15 m lang.']]],
+   'Treppen & Außenanlagen':['Was genau?',[['Neue Treppe','Es geht um eine neue Treppe.'],['Treppe sanieren','Eine bestehende Treppe soll saniert werden.'],['Zugang oder Podest','Es geht um einen Zugang oder ein Podest.']]],
+   'Umbau & Anbau':['Was soll passieren?',[['Wand öffnen','Eine Wand soll geöffnet werden.'],['Anbau','Es geht um einen Anbau.'],['Modernisierung','Es geht um eine Modernisierung.']]],
+   'Rohbau, Garage & Carport':['Was genau?',[['Garage','Es geht um eine Garage.'],['Carport','Es geht um einen Carport.'],['Rohbau','Es geht um einen Rohbau.'],['Abbruch','Es geht um einen Abbruch.']]],
+   'Kellerabdichtung':['Wo ist es feucht?',[['An der Wand','Feucht ist es an der Wand.'],['Am Boden','Feucht ist es am Boden.'],['In einer Ecke','Feucht ist es in einer Ecke.'],['Weiß nicht','Wo genau es feucht ist, weiß ich nicht.']]],
+   'Fassade & Beton':['Was genau?',[['Putz','Es geht um den Putz.'],['Dämmung','Es geht um eine Dämmung.'],['Betonschäden','Es geht um Betonschäden.']]],
+   'Barrierearm umbauen':['Was genau?',[['Ebener Zugang','Ich hätte gern einen ebenen Zugang.'],['Rampe','Ich brauche eine Rampe.'],['Handlauf','Ich brauche einen Handlauf.']]]
+  };
   var WHEN={'So bald wie möglich':'Ich würde gern so bald wie möglich starten.','In den nächsten Monaten':'Geplant ist es für die nächsten Monate.','Erst mal nur Beratung':'Ich hätte gern erst einmal eine Beratung.'};
+  function sentence(){var d=D[st.what];if(!d||!st.detail)return '';for(var i=0;i<d[1].length;i++)if(d[1][i][0]===st.detail)return ' '+d[1][i][1];return '';}
   function txt(){var w=st.what.replace(/ & /g,' und ');var o=ort.value.trim();var l=['Hallo Herr Müller,'];
-    var a=st.what==='Etwas anderes'||!st.what?'ich habe eine Anfrage':'ich interessiere mich für '+w;
-    l.push(a+(o?' in '+o:'')+'.'+(st.when?' '+WHEN[st.when]:''));
-    l.push(st.what==='Etwas anderes'?'Kurz beschrieben: …':'Fotos schicke ich gleich mit.');l.push('Viele Grüße');return l.join('\n');}
-  function upd(){var t=txt();out.textContent=t;go.href='https://wa.me/491605517268?text='+encodeURIComponent(t);}
-  document.querySelectorAll('.wab .chips').forEach(function(g){var k=g.getAttribute('data-key');g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var on=b.getAttribute('aria-pressed')==='true';g.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed','false');});if(!on){b.setAttribute('aria-pressed','true');st[k]=b.textContent;}else st[k]='';upd();});});
+    var other=st.what==='Etwas anderes'||!st.what;
+    l.push((other?'ich habe eine Anfrage':'ich interessiere mich für '+w)+(o?' in '+o:'')+'.'+sentence()+(st.when?' '+WHEN[st.when]:''));
+    if(st.what==='Etwas anderes')l.push('Kurz beschrieben: …');
+    l.push('Fotos schicke ich gleich mit.');l.push('Viele Grüße');return l.join('\n');}
+  function upd(){var t=txt();out.textContent=t;var h='https://wa.me/491605517268?text='+encodeURIComponent(t);go.href=h;sLink.href=h;
+    out.classList.remove('pop');void out.offsetWidth;out.classList.add('pop');}
+  function setDetail(){var d=D[st.what];st.detail='';detC.innerHTML='';
+    if(!d){det.hidden=true;return;}detQ.textContent=d[0];
+    d[1].forEach(function(o){var b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed','false');b.textContent=o[0];detC.appendChild(b);});det.hidden=false;}
+  function bind(g){var k=g.getAttribute('data-key');g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var on=b.getAttribute('aria-pressed')==='true';g.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed','false');});if(!on){b.setAttribute('aria-pressed','true');st[k]=b.textContent;}else st[k]='';if(k==='what')setDetail();upd();});}
+  document.querySelectorAll('.wab .chips').forEach(bind);
   ort.addEventListener('input',upd);upd();
-  // Leistungs-Karte vorwählen, wenn man von dort kommt
-  window.SK_wab=function(label){var g=document.querySelector('.wab .chips[data-key=what]');g.querySelectorAll('button').forEach(function(b){var on=b.textContent===label;b.setAttribute('aria-pressed',String(on));if(on)st.what=label;});upd();};
+  window.SK_wab=function(label){var g=document.querySelector('.wab .chips[data-key=what]');g.querySelectorAll('button').forEach(function(b){var on=b.textContent===label;b.setAttribute('aria-pressed',String(on));});st.what=label;setDetail();upd();};
+  document.querySelectorAll('a.ask[data-what]').forEach(function(a){a.addEventListener('click',function(){SK_wab(a.getAttribute('data-what'));});});
+  // Handy: feste WhatsApp-Leiste, solange der Baukasten im Bild ist und der echte Button nicht
+  if('IntersectionObserver' in window){var inB=false,goVis=false;
+    function s(){var on=inB&&!goVis&&innerWidth<=900;sticky.classList.toggle('show',on);sticky.setAttribute('aria-hidden',String(!on));sLink.tabIndex=on?0:-1;}
+    new IntersectionObserver(function(e){inB=e[0].isIntersecting;s();},{rootMargin:'-20% 0px -10% 0px'}).observe(document.getElementById('nachricht'));
+    new IntersectionObserver(function(e){goVis=e[0].isIntersecting;s();}).observe(go);addEventListener('resize',s);}
 })();
 (function(){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
