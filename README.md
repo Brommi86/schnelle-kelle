@@ -1,9 +1,5 @@
 # Die Schnelle Kelle – Website
 
-Statische Website für Maurermeister Jochen Müller, Obergruppenbach.
+Statische Website für Maurermeister Jochen Müller, Obergruppenbach. Neues Logo und Styleguide (Orangerot, Himmelblau, Weiß, Anthrazit).
 
-- `index.html` – Startseite
-- `impressum.html`, `datenschutz.html` – Rechtstexte
-- `img/`, `fonts/` – Bilder und Schriften (lokal, keine externen Dienste)
-
-Vorschau-Fassung: Suchmaschinen sind per `robots.txt` und `noindex` ausgesperrt. Vor dem Livegang entfernen.
+Vorschau-Fassung: Suchmaschinen sind per robots.txt und noindex ausgesperrt.
